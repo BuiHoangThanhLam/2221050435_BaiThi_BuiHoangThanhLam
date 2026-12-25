@@ -1,0 +1,30 @@
+@model ImportViewModel
+@{
+    ViewData["Title"] = "Nhập dữ liệu Excel";
+    var summary = ViewBag.Summary as ImportSummaryViewModel;
+    var errors = ViewBag.Errors as List<string>;
+}
+<section class="page-heading"><div><p class="eyebrow text-primary">CÔNG CỤ DỮ LIỆU</p><h1>Nhập dữ liệu Excel</h1><p class="text-muted">Nhập danh mục và dữ liệu nghiệp vụ bằng mẫu .xlsx chuẩn.</p></div><a class="btn btn-outline-primary" asp-action="Template"><i class="bi bi-download me-1"></i>Tải mẫu Excel</a></section>
+<section class="surface-card">
+    <div class="alert alert-info"><strong>Phạm vi:</strong> Chỉ nhập các bảng ngành, chương trình, khóa, sinh viên và kết quả. Các bảng người dùng/vai trò của ASP.NET Identity luôn được giữ nguyên.</div>
+    <form asp-action="Import" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5"><label asp-for="File" class="form-label">Tệp Excel (.xlsx)</label><input asp-for="File" type="file" accept=".xlsx" class="form-control" /><span asp-validation-for="File" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="Mode" class="form-label">Chế độ nhập</label><select asp-for="Mode" class="form-select"><option value="Append">Bổ sung / cập nhật theo mã</option><option value="Overwrite">Ghi đè toàn bộ dữ liệu nghiệp vụ</option></select></div>
+            <div class="col-md-3"><button class="btn btn-primary w-100" type="submit"><i class="bi bi-upload me-1"></i>Thực hiện nhập</button></div>
+        </div>
+        <div class="form-check mt-3" id="overwrite-confirm"><input asp-for="ConfirmOverwrite" class="form-check-input" /><label asp-for="ConfirmOverwrite" class="form-check-label text-danger">Tôi xác nhận xóa và nhập lại toàn bộ dữ liệu nghiệp vụ hiện có.</label></div>
+    </form>
+</section>
+@if (errors is not null && errors.Count > 0)
+{
+    <div class="alert alert-danger mt-4"><h2 class="h6">Không thể nhập tệp</h2><ul class="mb-0">@foreach (var error in errors){<li>@error</li>}</ul></div>
+}
+@if (summary is not null)
+{
+    <section class="surface-card mt-4"><h2 class="h5">Kết quả nhập</h2><div class="row g-3 mb-3"><div class="col-4"><div class="summary-mini"><strong>@summary.Inserted</strong><span>Đã thêm</span></div></div><div class="col-4"><div class="summary-mini"><strong>@summary.Updated</strong><span>Đã cập nhật</span></div></div><div class="col-4"><div class="summary-mini"><strong>@summary.Skipped</strong><span>Đã bỏ qua</span></div></div></div>
+    @if (summary.Errors.Count > 0){<h3 class="h6">Lỗi theo dòng</h3><div class="import-errors"><ul class="mb-0">@foreach (var error in summary.Errors){<li>@error</li>}</ul></div>}
+    </section>
+}
+@section Scripts { <script>$(function () { const toggle = () => $('#overwrite-confirm').toggle($('#Mode').val() === 'Overwrite'); $('#Mode').on('change', toggle); toggle(); });</script> }

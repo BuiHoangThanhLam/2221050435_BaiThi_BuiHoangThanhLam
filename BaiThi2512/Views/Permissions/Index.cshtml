@@ -1,0 +1,40 @@
+@model IReadOnlyList<Permission>
+@{
+    ViewData["Title"] = "Phân quyền";
+    var roles = (IReadOnlyList<IdentityRole>)ViewBag.Roles;
+}
+<section class="page-heading"><div><p class="eyebrow text-primary">QUẢN TRỊ HỆ THỐNG</p><h1>Phân quyền động</h1><p class="text-muted">Quyền áp dụng theo tên controller/action; dùng dấu * để cho phép toàn bộ action của controller.</p></div></section>
+<section class="surface-card mb-4"><h2 class="h6">Thêm quyền</h2><form asp-action="Save" method="post" class="row g-2 align-items-end"><div class="col-md-3"><label class="form-label">Vai trò</label><select name="RoleId" class="form-select" required>@foreach (var role in roles){<option value="@role.Id">@role.Name</option>}</select></div><div class="col-md-3"><label class="form-label">Controller</label><input class="form-control" name="Controller" required placeholder="Students" /></div><div class="col-md-3"><label class="form-label">Action</label><input class="form-control" name="Action" value="*" required placeholder="Index hoặc *" /></div><div class="col-md-2"><div class="form-check"><input class="form-check-input" name="IsEnabled" type="checkbox" value="true" checked /><label class="form-check-label">Cho phép</label></div><input name="IsEnabled" type="hidden" value="false" /></div><div class="col-md-1"><button class="btn btn-primary" type="submit">Thêm</button></div></form></section>
+<section class="surface-card">
+    <div class="table-responsive">
+        <table class="table app-table align-middle">
+            <thead><tr><th>Vai trò</th><th>Controller</th><th>Action</th><th>Trạng thái</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var permission in Model)
+            {
+                var formId = $"permission-{permission.Id}";
+                <tr>
+                    <td>
+                        <select name="RoleId" form="@formId" class="form-select form-select-sm">
+                            @foreach (var role in roles)
+                            {
+                                <option value="@role.Id" selected="@(role.Id == permission.RoleId ? "selected" : null)">@role.Name</option>
+                            }
+                        </select>
+                    </td>
+                    <td><input class="form-control form-control-sm" name="Controller" form="@formId" value="@permission.Controller" required /></td>
+                    <td><input class="form-control form-control-sm" name="Action" form="@formId" value="@permission.Action" required /></td>
+                    <td>
+                        <input type="checkbox" name="IsEnabled" value="true" form="@formId" checked="@(permission.IsEnabled ? "checked" : null)" />
+                        <input name="IsEnabled" type="hidden" value="false" form="@formId" />
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <form id="@formId" asp-action="Save" method="post"><input type="hidden" name="Id" value="@permission.Id" /><button class="btn btn-sm btn-outline-primary" type="submit">Lưu</button></form>
+                        <form asp-action="Delete" method="post" class="d-inline"><input type="hidden" name="id" value="@permission.Id" /><button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button></form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,8 +1,45 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero-panel mb-4">
+    <div>
+        <p class="eyebrow">TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT</p>
+        <h1>Chuẩn đầu ra ngoại ngữ</h1>
+        <p class="mb-0 text-white-50">Theo dõi tiến độ đáp ứng điều kiện tốt nghiệp của sinh viên HUMG.</p>
+    </div>
+    <div class="hero-icon"><i class="bi bi-globe2"></i></div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="summary-card"><span class="summary-icon bg-blue"><i class="bi bi-people"></i></span><div><div class="summary-value">@Model.StudentCount</div><div class="summary-label">Sinh viên</div></div></div></div>
+    <div class="col-6 col-xl-3"><div class="summary-card"><span class="summary-icon bg-green"><i class="bi bi-patch-check"></i></span><div><div class="summary-value">@Model.PassedCount</div><div class="summary-label">Đạt chuẩn</div></div></div></div>
+    <div class="col-6 col-xl-3"><div class="summary-card"><span class="summary-icon bg-amber"><i class="bi bi-hourglass-split"></i></span><div><div class="summary-value">@Model.PendingCount</div><div class="summary-label">Chờ duyệt</div></div></div></div>
+    <div class="col-6 col-xl-3"><div class="summary-card"><span class="summary-icon bg-red"><i class="bi bi-exclamation-circle"></i></span><div><div class="summary-value">@Model.NotPassedCount</div><div class="summary-label">Chưa đạt chuẩn</div></div></div></div>
 </div>
+
+@if (User.IsInRole("Administrator") || User.IsInRole("Staff"))
+{
+<section class="surface-card">
+    <div class="section-heading">
+        <div><h2 class="h5 mb-1">Tình hình sinh viên</h2><p class="text-muted small mb-0">Kết quả được tính từ chứng chỉ đã duyệt và ngưỡng quy đổi của chương trình.</p></div>
+        <a class="btn btn-primary btn-sm" asp-controller="Students" asp-action="Index">Danh sách sinh viên <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle app-table mb-0">
+            <thead><tr><th>Mã sinh viên</th><th>Họ và tên</th><th>Chương trình</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+            @if (Model.RecentStudents.Count == 0)
+            {
+                <tr><td colspan="4" class="empty-state">Chưa có dữ liệu sinh viên.</td></tr>
+            }
+            @foreach (var student in Model.RecentStudents)
+            {
+                <tr><td class="fw-semibold">@student.StudentCode</td><td>@student.StudentName</td><td>@student.ProgramName</td><td><span class="badge rounded-pill @student.BadgeClass">@student.Status</span></td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+}

@@ -1,0 +1,20 @@
+@model PagedResult<ChuongTrinhDaoTao>
+<div class="table-responsive">
+    <table class="table align-middle app-table">
+        <thead><tr><th>Mã chương trình</th><th>Ngành / khoa</th><th>Chuẩn đầu ra</th><th>Ngưỡng quy đổi</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @if (Model.Items.Count == 0) { <tr><td colspan="5" class="empty-state">Không có chương trình đào tạo phù hợp.</td></tr> }
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td><span class="fw-semibold">@item.Code</span><small class="d-block text-muted">@item.Name</small></td>
+                <td>@item.KhoaNganh?.Name<small class="d-block text-muted">@item.KhoaNganh?.FacultyName</small></td>
+                <td><span class="badge text-bg-primary-subtle text-primary-emphasis">@item.RequiredLevel @(item.RequiredScore.HasValue ? $"· {item.RequiredScore}" : "")</span></td>
+                <td>@string.Join(", ", item.StandardRules.Select(x => $"{x.ExamType}: {(x.MinimumScore.HasValue ? x.MinimumScore : x.MinimumLevel)}"))</td>
+                <td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-primary" data-modal-url="@Url.Action("Form", new { id = item.Id })"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-outline-danger" data-delete-url="@Url.Action("Delete", new { id = item.Id })"><i class="bi bi-trash"></i></button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+@await Html.PartialAsync("_Pagination", new PaginationViewModel(Model.PageIndex, Model.PageCount, Model.TotalCount))

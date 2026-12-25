@@ -1,0 +1,7 @@
+@model IReadOnlyList<IdentityRole>
+@{
+    ViewData["Title"] = "Quản lý vai trò";
+}
+<section class="page-heading"><div><p class="eyebrow text-primary">QUẢN TRỊ HỆ THỐNG</p><h1>Vai trò</h1><p class="text-muted">Tạo vai trò và quản lý quyền truy cập theo vai trò.</p></div></section>
+<section class="surface-card mb-4"><h2 class="h6">Tạo vai trò</h2><form asp-action="Create" method="post" class="row g-2"><div class="col-md-8"><input class="form-control" name="name" maxlength="256" required placeholder="Tên vai trò mới" /></div><div class="col-md-4"><button class="btn btn-primary" type="submit">Tạo vai trò</button></div></form></section>
+<section class="surface-card"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Vai trò</th><th>Mã</th><th></th></tr></thead><tbody>@foreach (var role in Model){<tr><td class="fw-semibold">@role.Name</td><td class="text-muted">@role.Id</td><td class="text-end"><form asp-action="Delete" method="post" class="d-inline"><input type="hidden" name="id" value="@role.Id" /><button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button></form></td></tr>}</tbody></table></div></section>

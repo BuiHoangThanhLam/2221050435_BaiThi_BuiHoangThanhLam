@@ -1,0 +1,6 @@
+/BaiThi2512/bin/
+/BaiThi2512/obj/Debug/
+/BaiThi2512/obj/Release/
+/BaiThi2512/*.db
+/BaiThi2512/*.db-shm
+/BaiThi2512/*.db-wal

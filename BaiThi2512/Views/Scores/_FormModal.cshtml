@@ -1,0 +1,15 @@
+@model ScoreFormViewModel
+<form asp-controller="Scores" asp-action="Save" method="post" data-ajax-form>
+    <input asp-for="Id" type="hidden" />
+    <div class="modal-header"><h2 class="modal-title fs-5">@(Model.Id == 0 ? "Thêm kết quả ngoại ngữ" : "Cập nhật kết quả")</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body"><div class="row g-3">
+        <div class="col-12"><label asp-for="SinhVienId" class="form-label">Sinh viên</label><select asp-for="SinhVienId" asp-items="Model.Students" class="form-select"><option value="">-- Chọn sinh viên --</option></select><span asp-validation-for="SinhVienId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="ExamType" class="form-label">Loại chứng chỉ</label><input asp-for="ExamType" class="form-control" placeholder="VSTEP, TOEIC, IELTS..." /><span asp-validation-for="ExamType" class="text-danger"></span></div>
+        <div class="col-md-3"><label asp-for="Score" class="form-label">Điểm</label><input asp-for="Score" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="Level" class="form-label">Cấp độ</label><input asp-for="Level" class="form-control" placeholder="B1" /></div>
+        <div class="col-md-6"><label asp-for="IssueDate" class="form-label">Ngày cấp/thi</label><input asp-for="IssueDate" class="form-control" type="date" /><span asp-validation-for="IssueDate" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="ExamCode" class="form-label">Mã chứng chỉ/kỳ thi</label><input asp-for="ExamCode" class="form-control" /><span asp-validation-for="ExamCode" class="text-danger"></span></div>
+        <div class="col-12"><label asp-for="VerificationStatus" class="form-label">Trạng thái xác minh</label><select asp-for="VerificationStatus" asp-items="Html.GetEnumSelectList<VerificationStatus>()" class="form-select"></select></div>
+    </div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu kết quả</button></div>
+</form>

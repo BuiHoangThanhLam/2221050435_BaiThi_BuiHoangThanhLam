@@ -1,0 +1,6 @@
+@model IReadOnlyList<ApplicationUser>
+@{
+    ViewData["Title"] = "Người dùng";
+}
+<section class="page-heading"><div><p class="eyebrow text-primary">QUẢN TRỊ HỆ THỐNG</p><h1>Người dùng</h1><p class="text-muted">Gán vai trò cho tài khoản và thu hồi phiên đăng nhập cũ.</p></div></section>
+<section class="surface-card"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Họ tên</th><th>Email</th><th>Email xác nhận</th><th></th></tr></thead><tbody>@foreach (var user in Model){<tr><td class="fw-semibold">@user.FullName</td><td>@user.Email</td><td>@(user.EmailConfirmed ? "Đã xác nhận" : "Chưa xác nhận")</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="AssignRoles" asp-route-id="@user.Id">Phân vai trò</a></td></tr>}</tbody></table></div></section>

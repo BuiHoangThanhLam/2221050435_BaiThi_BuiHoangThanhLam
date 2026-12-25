@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Ngành và chuẩn đầu ra";
+}
+<section class="page-heading">
+    <div><p class="eyebrow text-primary">DANH MỤC ĐÀO TẠO</p><h1>Ngành & chuẩn đầu ra</h1><p class="text-muted">Quản lý ngành, chương trình và ngưỡng quy đổi chứng chỉ ngoại ngữ.</p></div>
+</section>
+<section class="surface-card">
+    <form class="filter-form mb-3" data-table-url="@Url.Action("Table")">
+        <div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" name="q" placeholder="Tìm mã chương trình, tên ngành..." /><button class="btn btn-outline-secondary" type="submit">Tìm kiếm</button></div>
+    </form>
+    <div class="section-heading"><div><h2 class="h5 mb-1">Ngành / khoa</h2><p class="text-muted small mb-0">Danh mục đơn vị đào tạo.</p></div><button class="btn btn-outline-primary btn-sm" data-modal-url="@Url.Action("MajorForm")"><i class="bi bi-plus-lg me-1"></i>Thêm ngành</button></div>
+    <div class="table-container" data-table-target data-url="@Url.Action("MajorTable")"></div>
+</section>
+<section class="surface-card mt-4">
+    <div class="section-heading"><div><h2 class="h5 mb-1">Chương trình & chuẩn đầu ra</h2><p class="text-muted small mb-0">Thiết lập chuẩn và ngưỡng tương đương theo từng loại chứng chỉ.</p></div><button class="btn btn-primary btn-sm" data-modal-url="@Url.Action("Form")"><i class="bi bi-plus-lg me-1"></i>Thêm chương trình</button></div>
+    <div class="table-container" data-table-target data-url="@Url.Action("Table")"></div>
+</section>
+@Html.AntiForgeryToken()
+@section Scripts { <script>$(function () { humgCrud.initTable(); });</script> }

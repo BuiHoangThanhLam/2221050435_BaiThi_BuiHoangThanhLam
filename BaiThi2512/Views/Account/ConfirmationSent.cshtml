@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Xác nhận email";
+}
+<div class="auth-wrap"><section class="auth-card text-center">
+    <span class="auth-icon"><i class="bi bi-envelope-check"></i></span><h1 class="h4">Kiểm tra email của bạn</h1>
+    <p>@(TempData["StatusMessage"] ?? "Nếu email tồn tại, hướng dẫn xác nhận đã được gửi. Hãy kiểm tra hộp thư và thư mục spam.")</p>
+    <a class="btn btn-outline-primary" asp-action="Login">Quay lại đăng nhập</a>
+</section></div>

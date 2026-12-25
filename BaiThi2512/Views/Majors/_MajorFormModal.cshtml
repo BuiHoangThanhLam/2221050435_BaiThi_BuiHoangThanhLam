@@ -1,0 +1,11 @@
+@model MajorFormViewModel
+<form asp-controller="Majors" asp-action="SaveMajor" method="post" data-ajax-form>
+    <input asp-for="Id" type="hidden" />
+    <div class="modal-header"><h2 class="modal-title fs-5">@(Model.Id == 0 ? "Thêm ngành đào tạo" : "Cập nhật ngành đào tạo")</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body"><div class="row g-3">
+        <div class="col-md-4"><label asp-for="Code" class="form-label">Mã ngành</label><input asp-for="Code" class="form-control" /><span asp-validation-for="Code" class="text-danger"></span></div>
+        <div class="col-md-8"><label asp-for="Name" class="form-label">Tên ngành</label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="col-12"><label asp-for="FacultyName" class="form-label">Khoa</label><input asp-for="FacultyName" class="form-control" /></div>
+    </div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu ngành</button></div>
+</form>

@@ -1,0 +1,14 @@
+@model PagedResult<GraduationStatusRow>
+<div class="table-responsive">
+    <table class="table align-middle app-table">
+        <thead><tr><th>Mã sinh viên</th><th>Họ và tên</th><th>Chương trình</th><th>Trạng thái chuẩn</th><th class="text-end">Thao tác</th></tr></thead>
+        <tbody>
+        @if (Model.Items.Count == 0) { <tr><td colspan="5" class="empty-state">Không tìm thấy sinh viên.</td></tr> }
+        @foreach (var item in Model.Items)
+        {
+            <tr><td class="fw-semibold">@item.StudentCode</td><td>@item.StudentName</td><td>@item.ProgramName</td><td><span class="badge rounded-pill @item.BadgeClass">@item.Status</span></td><td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-primary" data-modal-url="@Url.Action("Form", new { id = item.StudentId })"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-outline-danger" data-delete-url="@Url.Action("Delete", new { id = item.StudentId })"><i class="bi bi-trash"></i></button></td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+@await Html.PartialAsync("_Pagination", new PaginationViewModel(Model.PageIndex, Model.PageCount, Model.TotalCount))

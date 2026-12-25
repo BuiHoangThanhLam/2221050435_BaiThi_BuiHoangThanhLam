@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Kết quả ngoại ngữ";
+}
+<section class="page-heading">
+    <div><p class="eyebrow text-primary">MINH CHỨNG NGOẠI NGỮ</p><h1>Kết quả & chứng chỉ</h1><p class="text-muted">Tiếp nhận, xác minh chứng chỉ và đối chiếu chuẩn đầu ra.</p></div>
+    <button class="btn btn-primary" data-modal-url="@Url.Action("Form")"><i class="bi bi-plus-lg me-1"></i>Thêm kết quả</button>
+</section>
+<section class="surface-card">
+    <form class="filter-form mb-3" data-table-url="@Url.Action("Table")">
+        <div class="row g-2"><div class="col-md-8"><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" name="q" placeholder="Tìm sinh viên, loại chứng chỉ, mã chứng chỉ..." /></div></div><div class="col-md-4"><select class="form-select" name="status"><option value="">Mọi trạng thái xác minh</option>@foreach (var status in Enum.GetValues<VerificationStatus>()){<option value="@status">@status</option>}</select></div></div>
+    </form>
+    @Html.AntiForgeryToken()
+    <div class="table-container" data-table-target data-url="@Url.Action("Table")"></div>
+</section>
+@section Scripts { <script>$(function () { humgCrud.initTable(); });</script> }

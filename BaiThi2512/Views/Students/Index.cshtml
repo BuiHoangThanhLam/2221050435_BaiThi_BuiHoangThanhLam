@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Sinh viên";
+}
+<section class="page-heading">
+    <div><p class="eyebrow text-primary">HỒ SƠ ĐÀO TẠO</p><h1>Quản lý sinh viên</h1><p class="text-muted">Theo dõi sinh viên và tình trạng đáp ứng chuẩn ngoại ngữ.</p></div>
+    <button class="btn btn-primary" data-modal-url="@Url.Action("Form")"><i class="bi bi-person-plus me-1"></i>Thêm sinh viên</button>
+</section>
+<section class="surface-card">
+    <form class="filter-form mb-3" data-table-url="@Url.Action("Table")">
+        <div class="row g-2"><div class="col-md-8"><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" name="q" placeholder="Tìm mã sinh viên, họ tên, email..." /></div></div><div class="col-md-4"><select class="form-select" name="cohortId"><option value="">Mọi khóa học</option>@foreach (var cohort in ViewBag.Cohorts){<option value="@cohort.Id">@cohort.Name</option>}</select></div></div>
+    </form>
+    @Html.AntiForgeryToken()
+    <div class="table-container" data-table-target data-url="@Url.Action("Table")"></div>
+</section>
+@section Scripts { <script>$(function () { humgCrud.initTable(); });</script> }

@@ -1,0 +1,13 @@
+@model StudentFormViewModel
+<form asp-controller="Students" asp-action="Save" method="post" data-ajax-form>
+    <input asp-for="Id" type="hidden" />
+    <div class="modal-header"><h2 class="modal-title fs-5">@(Model.Id == 0 ? "Thêm sinh viên" : "Cập nhật sinh viên")</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body"><div class="row g-3">
+        <div class="col-md-6"><label asp-for="MaSinhVien" class="form-label">Mã sinh viên</label><input asp-for="MaSinhVien" class="form-control" /><span asp-validation-for="MaSinhVien" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="HoTen" class="form-label">Họ và tên</label><input asp-for="HoTen" class="form-control" /><span asp-validation-for="HoTen" class="text-danger"></span></div>
+        <div class="col-12"><label asp-for="Email" class="form-label">Email</label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="AcademicCohortId" class="form-label">Khóa học</label><select asp-for="AcademicCohortId" asp-items="Model.Cohorts" class="form-select"><option value="">-- Chọn khóa --</option></select><span asp-validation-for="AcademicCohortId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="ChuongTrinhDaoTaoId" class="form-label">Chương trình đào tạo</label><select asp-for="ChuongTrinhDaoTaoId" asp-items="Model.Programs" class="form-select"><option value="">-- Chọn chương trình --</option></select><span asp-validation-for="ChuongTrinhDaoTaoId" class="text-danger"></span></div>
+    </div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu sinh viên</button></div>
+</form>
